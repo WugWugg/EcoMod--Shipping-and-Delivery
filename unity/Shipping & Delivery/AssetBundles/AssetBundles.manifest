@@ -1,9 +1,9 @@
 ManifestFileVersion: 0
 UnityVersion: 6000.3.14f1
-CRC: 3385254568
+CRC: 1337078858
 HashAppended: 0
 AssetBundleManifest:
   AssetBundleInfos:
     Info_0:
-      Name: shipping&delivery
+      Name: shipping & delivery
       Dependencies: {}
