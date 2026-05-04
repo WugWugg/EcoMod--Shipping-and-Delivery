@@ -24,11 +24,11 @@ namespace ShippingAndDelivery
     #region Item
     [Serialized] // Tells the save/load system this object needs to be serialized.
     [SupportedOSPlatform("windows7.0")]
-    [LocDisplayName("Depo")] // Defines the localized name of the item.
+    [LocDisplayName("Depot")] // Defines the localized name of the item.
     [Weight(3000)] // Defines how heavy this is.
     [Ecopedia("Work Stations", "Economy", createAsSubPage: true)]
-    [LocDescription("A shipping and delivery depo.")] //The tooltip description for the item.
-    public partial class TeamsterDepoItem : WorldObjectItem<TeamsterDepoObject>, IPersistentData
+    [LocDescription("A shipping and delivery depot.")] //The tooltip description for the item.
+    public partial class TeamsterDepotItem : WorldObjectItem<TeamsterDepoObject>, IPersistentData
     {
         [Serialized, SyncToView, NewTooltipChildren(CacheAs.Instance, flags: TTFlags.AllowNonControllerTypeForChildren)] public object? PersistentData { get; set; }
 
@@ -41,16 +41,16 @@ namespace ShippingAndDelivery
 
     #region Recipe
     [RequiresSkill(typeof(CarpentrySkill), 3)]
-    [Ecopedia("Work Stations", "Economy", subPageName: "Depo")]
-    public partial class TeamsterDepoRecipe: RecipeFamily
+    [Ecopedia("Work Stations", "Economy", subPageName: "Depot")]
+    public partial class TeamsterDepotRecipe: RecipeFamily
     {
         [SupportedOSPlatform("windows7.0")]
-        public TeamsterDepoRecipe()
+        public TeamsterDepotRecipe()
         {
             var recipe = new Recipe();
             recipe.Init(
                 name: "MedievalStallItem",
-                displayName: Localizer.DoStr("Depo"),
+                displayName: Localizer.DoStr("Depot"),
                 ingredients: new List<IngredientElement>
                 {
                     new IngredientElement("Wood", 40, typeof(CarpentrySkill)),
@@ -59,16 +59,16 @@ namespace ShippingAndDelivery
                 },
                 items: new List<CraftingElement>
                 {
-                    new CraftingElement<TeamsterDepoItem>(1)
+                    new CraftingElement<TeamsterDepotItem>(1)
                 }
             );
             this.Recipes = new List<Recipe> { recipe };
             this.LaborInCalories = CreateLaborInCaloriesValue(800, typeof(CarpentrySkill));
-            this.CraftMinutes = CreateCraftTimeValue(typeof(TeamsterDepoRecipe), 10f, typeof(CarpentrySkill));
+            this.CraftMinutes = CreateCraftTimeValue(typeof(TeamsterDepotRecipe), 10f, typeof(CarpentrySkill));
 
             // Perform pre/post initialization for user mods and initialize our recipe instance with the display name "Market Stall"
             this.ModsPreInitialize();
-            this.Initialize(displayText: Localizer.DoStr("Depo"), recipeType: typeof(TeamsterDepoRecipe));
+            this.Initialize(displayText: Localizer.DoStr("Depot"), recipeType: typeof(TeamsterDepotRecipe));
             this.ModsPostInitialize();
 
             // Register our RecipeFamily instance to a work table (in this case the Carpentry Table) so it can be crafted.
@@ -91,12 +91,12 @@ namespace ShippingAndDelivery
     [RequireComponent(typeof(MinimapComponent))]
     [RequireComponent(typeof(LinkComponent))]
     [RequireComponent(typeof(OccupancyRequirementComponent))]
-    [RequireComponent(typeof(LogisticComponent))]
+    [RequireComponent(typeof(LogisticComponent))]   
     [Tag("Usable")]
-    [Ecopedia("Work Stations", "Economy", subPageName: "Depo")]
+    [Ecopedia("Work Stations", "Economy", subPageName: "Depot")]
     public partial class TeamsterDepoObject : WorldObject, IRepresentsItem
     {
-        public Type RepresentedItemType => typeof(TeamsterDepoItem);
+        public Type RepresentedItemType => typeof(TeamsterDepotItem);
 
         static TeamsterDepoObject()
         {
